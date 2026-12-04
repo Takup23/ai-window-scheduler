@@ -373,7 +373,7 @@ describe('aiws logs / doctor / run', () => {
   });
 
   it('doctor passes on a healthy setup', async () => {
-    await initCommand(ctx, { yes: true, providers: 'codex' });
+    await initCommand(ctx, { yes: true, providers: 'codex', timezone: 'Asia/Kuala_Lumpur' });
     output.length = 0;
     await doctorCommand(ctx);
     expect(text()).toContain('Scheduler configured');
@@ -383,7 +383,7 @@ describe('aiws logs / doctor / run', () => {
   });
 
   it('doctor warns when no wake is scheduled before the trigger', async () => {
-    await initCommand(ctx, { yes: true, providers: 'codex' });
+    await initCommand(ctx, { yes: true, providers: 'codex', timezone: 'Asia/Kuala_Lumpur' });
     pmsetSched = "Scheduled power events:\n [0]  wake at 12/05/2026 07:57:15 by 'x'\n";
     output.length = 0;
     await doctorCommand(ctx);
@@ -393,7 +393,7 @@ describe('aiws logs / doctor / run', () => {
   });
 
   it('doctor accepts a Mac that never sleeps', async () => {
-    await initCommand(ctx, { yes: true, providers: 'codex' });
+    await initCommand(ctx, { yes: true, providers: 'codex', timezone: 'Asia/Kuala_Lumpur' });
     pmsetSettings = ' sleep                0 (sleep prevented by powerd)\n';
     pmsetSched = '';
     output.length = 0;
