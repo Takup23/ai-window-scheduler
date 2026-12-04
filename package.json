@@ -1,0 +1,84 @@
+{
+  "name": "ai-window-scheduler",
+  "version": "0.1.0",
+  "description": "Align AI coding assistant usage windows (Claude Code, Codex CLI) with your working hours on macOS.",
+  "type": "module",
+  "bin": {
+    "aiws": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.ja.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "cli",
+    "launchd",
+    "macos",
+    "scheduler",
+    "ai",
+    "usage-window"
+  ],
+  "license": "MIT",
+  "author": "Takuya Sakamoto (https://github.com/Takup23)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Takup23/ai-window-scheduler.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Takup23/ai-window-scheduler/issues"
+  },
+  "homepage": "https://github.com/Takup23/ai-window-scheduler#readme",
+  "dependencies": {
+    "@inquirer/prompts": "^8.8.0",
+    "commander": "^15.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.5",
+    "@vitest/coverage-v8": "^5.1.1",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
